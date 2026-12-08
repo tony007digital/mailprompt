@@ -349,7 +349,7 @@
           }).join('') + '</div></div>';
         }).join('');
         return {
-          status: 'info', body: '<p class="muted">Or describe a whole morning in one sentence: <span class="mono">show me deferrals by provider, bounces, queues and check yourdomain.com. Make queues big.</span> Paste HTML straight into the prompt box to QA it, or drop an .html, .eml or .csv file anywhere.</p>' + body,
+          status: 'info', body: '<p class="muted">Or describe a whole morning in one sentence: <span class="mono">show me deferrals by provider, bounces, queues and check yourdomain.com. Make queues big.</span> Paste HTML straight into the prompt box to QA it, or drop an .html, .eml or .csv file anywhere.</p>' + body + '<p class="muted">Missing a check you do by hand? Request it in <a href="https://discord.gg/YethhsTwQM" target="_blank" rel="noopener">The Send Desk on Discord</a>. Every request is logged, and shipped ones are posted there.</p>',
           foot: 'Add a Claude API key in settings to ask in your own words.'
         };
       }

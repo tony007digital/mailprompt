@@ -29,6 +29,11 @@ It builds that view, tells you in one sentence what needs attention, and lets yo
 - **Faster:** one sentence instead of five tabs. Verdict first, evidence underneath.
 - **Saves money:** free and MIT licensed. Runs entirely in your browser, so there's no server to host, no account and no per-seat pricing.
 
+
+## Request a check
+
+Missing something you check by hand? Ask in **[The Send Desk on Discord](https://discord.gg/YethhsTwQM)**. Every request is logged, and what ships is posted in #ship-log with who asked for it.
+
 ## Run it in 30 seconds
 
 You don't need to install anything. Pick one:
