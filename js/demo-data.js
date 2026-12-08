@@ -171,7 +171,13 @@
     '_dmarc.news.juniperbakery.example|TXT': ['v=DMARC1; p=none; rua=mailto:dmarc@juniperbakery.example; adkim=r; aspf=r'],
     's1._domainkey.news.juniperbakery.example|TXT': ['v=DKIM1; k=rsa; p=' + DKIM_2048],
     's1._domainkey.juniperbakery.example|TXT': ['v=DKIM1; k=rsa; p=' + DKIM_2048],
-    '_smtp._tls.juniperbakery.example|TXT': ['v=TLSRPTv1; rua=mailto:tlsrpt@juniperbakery.example']
+    '_smtp._tls.juniperbakery.example|TXT': ['v=TLSRPTv1; rua=mailto:tlsrpt@juniperbakery.example'],
+    'default._bimi.juniperbakery.example|TXT': ['v=BIMI1; l=https://juniperbakery.example/bimi/logo.svg;']
+  };
+
+  // Demo BIMI logo, with two common mistakes left in (no tiny-ps profile, no <title>).
+  var FILES = {
+    'https://juniperbakery.example/bimi/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#2f5d50"/><path d="M160 300h192v40H160z" fill="#f4e9d8"/></svg>'
   };
 
   var cached = null;
@@ -180,6 +186,7 @@
     sender: SENDER,
     rows: function () { if (!cached) cached = build(); return cached.map(function (r) { return Object.assign({}, r); }); },
     toCSV: function () { if (!cached) cached = build(); return toCSV(cached); },
-    dns: DNS
+    dns: DNS,
+    files: FILES
   };
 })(window.MP = window.MP || {});

@@ -50,6 +50,7 @@ No build step, no dependencies, no `npm install`.
 |---|---|
 | `demo` | A fictional bakery's overnight sends (PowerMTA-style log), so you can try everything |
 | `check yourdomain.com` | Live SPF, DKIM, DMARC, MX, BIMI, MTA-STS and a bulk-sender readiness check |
+| `bimi yourdomain.com` | The BIMI record plus a logo check: SVG Tiny PS profile, title, no scripts or outside links, square viewBox, size, certificate and DMARC enforcement |
 | `spf` / `dmarc` / `mx yourdomain.com` | Just that record |
 | `dkim s1 yourdomain.com` | DKIM at a specific selector (24 common selectors are checked by default) |
 | `show deferrals by provider` | Deferrals grouped by Gmail, Yahoo, Microsoft, Apple, other, with the top code |

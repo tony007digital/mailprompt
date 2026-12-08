@@ -307,10 +307,27 @@
       render: function (ctx, params, r) {
         var e = r.extras;
         function row(name, rec) { return '<li><span>' + esc(name) + '</span><span class="mono ' + (rec ? 't-ok' : 'muted') + '">' + (rec ? 'SET' : 'NONE') + '</span></li>'; }
+        var body = verdict(e.verdict) + '<ul class="check">' + row('BIMI (logo in inbox)', e.bimi) + row('MTA-STS (forced TLS)', e.mtasts) + row('TLS-RPT (TLS reports)', e.tlsrpt) + '</ul>';
+        var status = 'info';
+        if (e.bimi) {
+          var lg = e.logo || { issues: [], status: 'info', verdict: 'Logo not checked.' };
+          var issues = lg.issues.slice();
+          var d = r.dmarc || {};
+          var pct = d.tags && d.tags.pct;
+          if (d.policy !== 'quarantine' && d.policy !== 'reject') issues.unshift({ level: 'fail', msg: 'DMARC is ' + (d.policy ? 'p=' + d.policy : 'missing') + '. BIMI needs p=quarantine or p=reject.' });
+          else if (pct && pct !== '100') issues.unshift({ level: 'fail', msg: 'DMARC pct=' + pct + '. BIMI needs pct=100.' });
+          var lv = issues.map(function (i) { return i.level; });
+          status = lv.indexOf('fail') > -1 ? 'fail' : lv.indexOf('warn') > -1 ? 'warn' : lg.status;
+          var tag = { fail: 'FIX', warn: 'CHECK', info: 'NOTE' };
+          var nFail = lv.filter(function (l) { return l === 'fail'; }).length;
+          body += verdict(nFail ? 'BIMI fails ' + nFail + ' check' + (nFail > 1 ? 's' : '') + '. Inboxes won\'t show the logo until ' + (nFail > 1 ? 'they\'re' : 'it\'s') + ' fixed.' : lg.verdict);
+          if (lg.url) body += record(lg.url);
+          if (issues.length) body += '<ul class="check">' + issues.map(function (i) { return '<li><span>' + esc(i.msg) + '</span><span class="mono t-' + i.level + '">' + tag[i.level] + '</span></li>'; }).join('') + '</ul>';
+        }
         return {
-          status: 'info', title: 'Extras · ' + params.domain,
-          body: verdict(e.verdict) + '<ul class="check">' + row('BIMI (logo in inbox)', e.bimi) + row('MTA-STS (forced TLS)', e.mtasts) + row('TLS-RPT (TLS reports)', e.tlsrpt) + '</ul>',
-          foot: 'BIMI needs DMARC at quarantine or reject.'
+          status: status, title: 'Extras · ' + params.domain,
+          body: body,
+          foot: (e.bimi ? 'BIMI logo checked against SVG Tiny PS. ' : 'BIMI needs DMARC at quarantine or reject. ') + demoNote(r.demo)
         };
       }
     },
